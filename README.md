@@ -176,6 +176,8 @@ When neither is set, output is unchanged. When set, a `Showing X-Y of Z items` h
 
 These same read tools also return **structured content** alongside the human-readable text: MCP clients receive the raw item dicts plus `count`/`total`/`offset`/`limit` under `structured_content`, so data can be consumed programmatically without parsing the formatted text.
 
+For to-dos with scheduled reminders, `structured_content.items` includes `reminder_time` as `HH:MM` alongside `start_date`. The text output shows it as `Reminder: HH:MM`.
+
 ### get-todos
 - `project_uuid` (optional) - Filter todos by project
 - `include_items` (optional, default: true) - Include checklist items
@@ -219,7 +221,7 @@ Applies the same change to every todo in `ids` in a single operation. Requires t
 - `ids` (required) - List of todo UUIDs to update
 - `list` / `list_id` - Move all into a project/area (by title or UUID)
 - `tags` / `add_tags` - Replace or append tags on all
-- `when` - Reschedule all (keyword or YYYY-MM-DD)
+- `when` - Reschedule all (keyword, `YYYY-MM-DD`, or an English date phrase such as `next tuesday`)
 - `deadline` - Set deadline on all (YYYY-MM-DD)
 - `heading` / `heading_id` - Move all under a heading (by title or UUID)
 - `completed` / `canceled` - Mark all completed or canceled
@@ -227,7 +229,7 @@ Applies the same change to every todo in `ids` in a single operation. Requires t
 ### Scheduling with Reminders (add-todo, add-project, update-todo, update-project)
 - `when` - Accepts multiple formats:
   - Keywords: `today`, `tomorrow`, `evening`, `anytime`, `someday`
-  - Date: `YYYY-MM-DD` (e.g., `2024-01-15`)
+  - Date: `YYYY-MM-DD` (e.g., `2024-01-15`) or an English date phrase (e.g., `next tuesday`, `in 3 days`). Things interprets these phrases through its [URL scheme](https://culturedcode.com/things/help/url-scheme/#data-types).
   - DateTime with reminder: `YYYY-MM-DD@HH:MM` (e.g., `2024-01-15@14:30`)
 
 ## Troubleshooting
